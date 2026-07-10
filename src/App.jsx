@@ -44,11 +44,11 @@ export default function App() {
         <main className="max-w-7xl mx-auto p-4 md:p-6">
           <Routes>
             <Route path="/" element={<Dashboard tasks={tasks} gFilt={gFilt} settings={settings} />} />
-            <Route path="/daily" element={<DailyTasks />} />
-            <Route path="/monthly" element={<MonthlyCalendar />} />
-            <Route path="/inform" element={<InformJobs />} />
-            <Route path="/kanban" element={<KanbanBoard />} />
-            <Route path="/settings" element={<Settings />} />
+            <Route path="/daily" element={<DailyTasks tasks={tasks} gFilt={gFilt} settings={settings} user={user} />} />
+            <Route path="/monthly" element={<MonthlyCalendar tasks={tasks} gFilt={gFilt} settings={settings} />} />
+            <Route path="/inform" element={<InformJobs informs={informs} gFilt={gFilt} settings={settings} />} />
+            <Route path="/kanban" element={<KanbanBoard tasks={tasks} gFilt={gFilt} settings={settings} user={user} />} />
+            <Route path="/settings" element={<Settings settings={settings} tasks={tasks} informs={informs} />} />
           </Routes>
         </main>
       </div>
