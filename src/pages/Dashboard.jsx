@@ -1,5 +1,5 @@
-import { Icon } from '../../components/ui/Icon';
-import { SimplePieChart } from '../../components/charts/SimplePieChart';
+import { Icon } from '../components/ui/Icon';
+import { SimplePieChart } from '../components/charts/SimplePieChart';
 
 export const Dashboard = ({ tasks, gFilt, settings }) => {
   const getTStr = () => new Date().toISOString().split('T')[0];
