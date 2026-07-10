@@ -10,7 +10,10 @@ export const useSettings = (user) => {
     const [loadingSettings, setLoadingSettings] = useState(true);
 
     useEffect(() => {
-        if (!user) return;
+        if (!user) {
+            setLoadingSettings(false);
+            return;
+        }
         setLoadingSettings(true);
         
         const unsubSets = onSnapshot(getDocRef('Settings', 'main'), (doc) => {
@@ -28,7 +31,10 @@ export const useSettings = (user) => {
                 });
             }
             setLoadingSettings(false);
-        }, console.error);
+        }, (error) => {
+            console.error("Settings snapshot error:", error);
+            setLoadingSettings(false);
+        });
 
         return () => unsubSets();
     }, [user]);

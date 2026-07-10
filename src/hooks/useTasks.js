@@ -13,13 +13,19 @@ export const useTasks = (user, settings) => {
 
     // Snapshot listeners
     useEffect(() => {
-        if (!user) return;
+        if (!user) {
+            setLoadingTasks(false);
+            return;
+        }
         setLoadingTasks(true);
         
         const unsubTasks = onSnapshot(getColRef('Tasks'), (snap) => {
             const arr = []; snap.forEach(d => arr.push(d.data())); setTasks(arr);
             setLoadingTasks(false);
-        }, console.error);
+        }, (error) => {
+            console.error("Tasks snapshot error:", error);
+            setLoadingTasks(false);
+        });
 
         const unsubInfs = onSnapshot(getColRef('InformJobs'), (snap) => {
             const arr = []; snap.forEach(d => arr.push(d.data())); setInforms(arr);
